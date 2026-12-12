@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Availability as of Dec 12, 5:04am</title>
+<style>
+:root { color-scheme: light dark; --bg: #f4f5f7; --card: #fff; --fg: #1a1a1a; --muted: #737373; --faint: #b4b4b4;
+  --line: #e3e3e3; --accent: #0060e6; --accent-soft: #e8f0fe; --on-accent: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111214; --card: #1c1d20; --fg: #ececec; --muted: #a0a0a0;
+  --faint: #5c5c5c; --line: #333438; --accent: #5b9dff; --accent-soft: #1e2d45; --on-accent: #0b1220; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.card { max-width: 62rem; margin: 3rem auto; background: var(--card); border: 1px solid var(--line);
+  border-radius: .75rem; box-shadow: 0 1px 8px rgba(0,0,0,.06); display: grid; grid-template-columns: 15rem 1fr; min-height: 34rem; }
+.intro { padding: 1.75rem 1.5rem; border-right: 1px solid var(--line); }
+.intro h1 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+.intro .tz { color: var(--muted); margin: .6rem 0 0; }
+.picker { padding: 1.75rem 2rem; }
+.picker h2 { font-size: 1.15rem; margin: 0 0 1.25rem; }
+.cols { display: grid; grid-template-columns: minmax(17rem, 1fr) 13rem; gap: 2rem; }
+.month { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.month span { font-size: 1rem; }
+.nav { border: 0; background: none; color: var(--accent); font-size: 1.4rem; width: 2.2rem; height: 2.2rem;
+  border-radius: 50%; cursor: pointer; }
+.nav:disabled { color: var(--faint); cursor: default; }
+.nav:not(:disabled):hover { background: var(--accent-soft); }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: .35rem; text-align: center; }
+.dow { font-size: .7rem; color: var(--muted); letter-spacing: .04em; padding-bottom: .4rem; }
+.cell { display: flex; justify-content: center; }
+.day { position: relative; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: none;
+  color: var(--faint); font: inherit; }
+.day.open { background: var(--accent-soft); color: var(--accent); font-weight: 700; cursor: pointer; }
+.day.open:hover { outline: 2px solid var(--accent); }
+.day.selected { background: var(--accent); color: var(--on-accent); }
+.day.today::after { content: ""; position: absolute; left: 50%; bottom: .3rem; width: 4px; height: 4px;
+  margin-left: -2px; border-radius: 50%; background: currentColor; }
+.zone { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; color: var(--muted); font-size: .85rem; }
+.zone select { font: inherit; color: var(--fg); background: transparent; border: 0; padding: .2rem 0; cursor: pointer; max-width: 22rem; }
+.times h3 { font-size: .95rem; font-weight: 400; margin: .45rem 0 1.1rem; min-height: 1.4em; }
+.slot { border: 1px solid var(--accent); color: var(--accent); border-radius: .3rem; padding: .85rem .5rem;
+  text-align: center; font-weight: 700; margin-bottom: .6rem; }
+.empty, .banner { color: var(--muted); }
+.banner { padding: 1rem 0; }
+@media (max-width: 52rem) {
+  .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; margin: 0; border-radius: 0; border: 0; min-height: 100vh; }
+  .intro { padding: 1.25rem; }
+  .day { width: 2.5rem; height: 2.5rem; }
+  .intro { border-right: 0; border-bottom: 1px solid var(--line); }
+  .picker { padding: 1.25rem; }
+  .cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+<section class="intro"><h1>Availability as of Dec 12, 5:04am</h1><p class="tz">Times in PST</p></section>
+<section class="picker">
+<h2>Select a Date</h2>
+<div class="cols">
+<div>
+<div class="month"><span id="month"></span><span><button class="nav" id="prev" aria-label="Previous month">&#8249;</button><button class="nav" id="next" aria-label="Next month">&#8250;</button></span></div>
+<div class="grid" id="grid"></div>
+<label class="zone">&#127760; <select id="zone" aria-label="Time zone"></select></label>
+</div>
+<div class="times"><h3 id="label"></h3><div id="slots"></div></div>
+</div>
+<noscript><p><strong>Mon Dec 14</strong>: 8:00am – 8:30am, 9:30am – 10:00am, 10:30am – 4:00pm, 5:00pm – 6:00pm</p><p><strong>Tue Dec 15</strong>: 8:00am – 11:00am, 12:00pm – 2:00pm, 2:30pm – 6:00pm</p><p><strong>Wed Dec 16</strong>: 8:00am – 9:30am, 10:00am – 11:30am, 12:00pm – 1:00pm, 2:00pm – 6:00pm</p><p><strong>Thu Dec 17</strong>: 8:00am – 11:00am, 12:00pm – 2:00pm, 2:30pm – 3:00pm, 3:30pm – 6:00pm</p><p><strong>Fri Dec 18</strong>: 8:00am – 11:30am, 1:30pm – 6:00pm</p><p><strong>Mon Dec 21</strong>: 8:00am – 10:00am, 10:30am – 6:00pm</p><p><strong>Tue Dec 22</strong>: 8:00am – 2:00pm, 2:30pm – 6:00pm</p><p><strong>Wed Dec 23</strong>: 8:00am – 6:00pm</p><p><strong>Thu Dec 24</strong>: 8:00am – 6:00pm</p><p><strong>Fri Dec 25</strong>: 8:00am – 12:00pm, 1:30pm – 6:00pm</p><p><strong>Mon Dec 28</strong>: 8:00am – 6:00pm</p><p><strong>Tue Dec 29</strong>: 8:00am – 11:30am, 12:00pm – 6:00pm</p><p><strong>Wed Dec 30</strong>: 8:00am – 6:00pm</p><p><strong>Thu Dec 31</strong>: 8:00am – 6:00pm</p><p><strong>Fri Jan 1</strong>: 8:00am – 12:00pm, 1:30pm – 6:00pm</p><p><strong>Mon Jan 4</strong>: 8:00am – 10:00am, 10:30am – 2:00pm, 2:30pm – 6:00pm</p><p><strong>Tue Jan 5</strong>: 8:00am – 2:00pm, 2:30pm – 6:00pm</p><p><strong>Wed Jan 6</strong>: 8:00am – 6:00pm</p><p><strong>Thu Jan 7</strong>: 8:00am – 10:30am, 11:00am – 2:00pm, 2:30pm – 3:00pm, 3:30pm – 6:00pm</p><p><strong>Fri Jan 8</strong>: 8:00am – 11:30am, 1:30pm – 6:00pm</p></noscript>
+<script>
+// Free ranges as UTC instants; the browser groups and labels them in the
+// chosen time zone, so days and times are right wherever the visitor is.
+const RANGES = [["2026-12-14T16:00:00Z", "2026-12-14T16:30:00Z"], ["2026-12-14T17:30:00Z", "2026-12-14T18:00:00Z"], ["2026-12-14T18:30:00Z", "2026-12-15T00:00:00Z"], ["2026-12-15T01:00:00Z", "2026-12-15T02:00:00Z"], ["2026-12-15T16:00:00Z", "2026-12-15T19:00:00Z"], ["2026-12-15T20:00:00Z", "2026-12-15T22:00:00Z"], ["2026-12-15T22:30:00Z", "2026-12-16T02:00:00Z"], ["2026-12-16T16:00:00Z", "2026-12-16T17:30:00Z"], ["2026-12-16T18:00:00Z", "2026-12-16T19:30:00Z"], ["2026-12-16T20:00:00Z", "2026-12-16T21:00:00Z"], ["2026-12-16T22:00:00Z", "2026-12-17T02:00:00Z"], ["2026-12-17T16:00:00Z", "2026-12-17T19:00:00Z"], ["2026-12-17T20:00:00Z", "2026-12-17T22:00:00Z"], ["2026-12-17T22:30:00Z", "2026-12-17T23:00:00Z"], ["2026-12-17T23:30:00Z", "2026-12-18T02:00:00Z"], ["2026-12-18T16:00:00Z", "2026-12-18T19:30:00Z"], ["2026-12-18T21:30:00Z", "2026-12-19T02:00:00Z"], ["2026-12-21T16:00:00Z", "2026-12-21T18:00:00Z"], ["2026-12-21T18:30:00Z", "2026-12-22T02:00:00Z"], ["2026-12-22T16:00:00Z", "2026-12-22T22:00:00Z"], ["2026-12-22T22:30:00Z", "2026-12-23T02:00:00Z"], ["2026-12-23T16:00:00Z", "2026-12-24T02:00:00Z"], ["2026-12-24T16:00:00Z", "2026-12-25T02:00:00Z"], ["2026-12-25T16:00:00Z", "2026-12-25T20:00:00Z"], ["2026-12-25T21:30:00Z", "2026-12-26T02:00:00Z"], ["2026-12-28T16:00:00Z", "2026-12-29T02:00:00Z"], ["2026-12-29T16:00:00Z", "2026-12-29T19:30:00Z"], ["2026-12-29T20:00:00Z", "2026-12-30T02:00:00Z"], ["2026-12-30T16:00:00Z", "2026-12-31T02:00:00Z"], ["2026-12-31T16:00:00Z", "2027-01-01T02:00:00Z"], ["2027-01-01T16:00:00Z", "2027-01-01T20:00:00Z"], ["2027-01-01T21:30:00Z", "2027-01-02T02:00:00Z"], ["2027-01-04T16:00:00Z", "2027-01-04T18:00:00Z"], ["2027-01-04T18:30:00Z", "2027-01-04T22:00:00Z"], ["2027-01-04T22:30:00Z", "2027-01-05T02:00:00Z"], ["2027-01-05T16:00:00Z", "2027-01-05T22:00:00Z"], ["2027-01-05T22:30:00Z", "2027-01-06T02:00:00Z"], ["2027-01-06T16:00:00Z", "2027-01-07T02:00:00Z"], ["2027-01-07T16:00:00Z", "2027-01-07T18:30:00Z"], ["2027-01-07T19:00:00Z", "2027-01-07T22:00:00Z"], ["2027-01-07T22:30:00Z", "2027-01-07T23:00:00Z"], ["2027-01-07T23:30:00Z", "2027-01-08T02:00:00Z"], ["2027-01-08T16:00:00Z", "2027-01-08T19:30:00Z"], ["2027-01-08T21:30:00Z", "2027-01-09T02:00:00Z"]], AS_OF = "2026-12-12T13:04:20Z", HOME = "America/Los_Angeles";
+const ZONES = [
+  ["America/Los_Angeles", "San Francisco"], ["America/Denver", "Denver"], ["America/Phoenix", "Phoenix"],
+  ["America/Chicago", "Chicago"], ["America/New_York", "New York"], ["America/Sao_Paulo", "São Paulo"],
+  ["Pacific/Honolulu", "Honolulu"], ["America/Anchorage", "Anchorage"], ["UTC", "UTC"],
+  ["Europe/London", "London"], ["Europe/Paris", "Paris"], ["Europe/Berlin", "Berlin"],
+  ["Europe/Athens", "Athens"], ["Asia/Dubai", "Dubai"], ["Asia/Tehran", "Tehran"], ["Asia/Kolkata", "India"],
+  ["Asia/Singapore", "Singapore"], ["Asia/Shanghai", "Beijing"], ["Asia/Tokyo", "Tokyo"],
+  ["Asia/Seoul", "Seoul"], ["Australia/Sydney", "Sydney"], ["Pacific/Auckland", "Auckland"]];
+const parts = (t, zone, opts) => Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: zone, ...opts})
+  .formatToParts(t).map(p => [p.type, p.value]));
+const dayKey = (t, zone) => { const p = parts(t, zone, {year: "numeric", month: "2-digit", day: "2-digit"});
+  return p.year + "-" + p.month + "-" + p.day; };
+const clock = (t, zone) => new Intl.DateTimeFormat("en-US", {timeZone: zone, hour: "numeric", minute: "2-digit"})
+  .format(t).replace(/\s/g, "").toLowerCase();
+const abbr = (t, zone) => parts(t, zone, {timeZoneName: "short"}).timeZoneName;
+function zoneName(zone) {
+  try { return parts(new Date(), zone, {timeZoneName: "longGeneric"}).timeZoneName; }
+  catch (e) { return parts(new Date(), zone, {timeZoneName: "long"}).timeZoneName; }
+}
+const utcDay = k => new Date(k + "T00:00:00Z");
+const keyOf = d => d.toISOString().slice(0, 10);
+const monthOf = d => d.getUTCFullYear() * 12 + d.getUTCMonth();
+
+const select = document.getElementById("zone");
+const visitor = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (visitor && !ZONES.some(([z]) => z === visitor)) ZONES.unshift([visitor, "Your time zone"]);
+for (const [z, city] of ZONES) {
+  try { const o = document.createElement("option"); o.value = z;
+    o.textContent = city + " – " + zoneName(z) + " (" + clock(new Date(), z) + ")"; select.append(o); } catch (e) {}
+}
+const asked = new URLSearchParams(location.search).get("tz");
+let zone = ZONES.some(([z]) => z === asked) ? asked : HOME, days = {}, selected = null, view = null;
+select.value = zone;
+
+function regroup() {
+  days = {};
+  for (const [a, b] of RANGES) {
+    const s = new Date(a), e = new Date(b), k = dayKey(s, zone);
+    const next = dayKey(new Date(e - 1), zone) !== k ? " (+1 day)" : "";
+    (days[k] = days[k] || []).push(clock(s, zone) + " – " + clock(e, zone) + next);
+  }
+  const keys = Object.keys(days).sort();
+  if (!days[selected]) selected = keys[0] || null;
+  view = utcDay(selected || dayKey(new Date(), zone)); view.setUTCDate(1);
+  const asOf = new Date(AS_OF), t = document.querySelector(".intro h1");
+  t.textContent = "Availability as of " + new Intl.DateTimeFormat("en-US", {timeZone: zone, month: "short", day: "numeric"})
+    .format(asOf) + ", " + clock(asOf, zone);
+  document.title = t.textContent;
+  const short = abbr(new Date(), zone), city = (ZONES.find(([z]) => z === zone) || [zone, zone])[1];
+  document.querySelector(".intro .tz").textContent =
+    "Times in " + (/^GMT[+-]/.test(short) && city !== "Your time zone" ? city : short);
+}
+function draw() {
+  const keys = Object.keys(days).sort(), grid = document.getElementById("grid"), today = dayKey(new Date(), zone);
+  grid.replaceChildren();
+  for (const d of ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]) {
+    const el = document.createElement("div"); el.className = "dow"; el.textContent = d; grid.append(el);
+  }
+  document.getElementById("month").textContent =
+    view.toLocaleDateString("en-US", {month: "long", year: "numeric", timeZone: "UTC"});
+  for (let i = 0; i < view.getUTCDay(); i++) grid.append(document.createElement("div"));
+  for (const d = new Date(view); d.getUTCMonth() === view.getUTCMonth(); d.setUTCDate(d.getUTCDate() + 1)) {
+    const k = keyOf(d), cell = document.createElement("div"), b = document.createElement("button");
+    cell.className = "cell"; b.className = "day"; b.textContent = d.getUTCDate(); b.disabled = true;
+    if (days[k]) {
+      b.classList.add("open"); b.disabled = false;
+      b.setAttribute("aria-label", d.toLocaleDateString("en-US", {dateStyle: "full", timeZone: "UTC"}));
+      b.onclick = () => { selected = k; draw(); };
+    }
+    if (k === selected) b.classList.add("selected");
+    if (k === today) b.classList.add("today");
+    cell.append(b); grid.append(cell);
+  }
+  const first = keys.length ? utcDay(keys[0]) : view, last = keys.length ? utcDay(keys[keys.length - 1]) : view;
+  document.getElementById("prev").disabled = monthOf(view) <= monthOf(first);
+  document.getElementById("next").disabled = monthOf(view) >= monthOf(last);
+  const label = document.getElementById("label"), slots = document.getElementById("slots");
+  slots.replaceChildren();
+  if (!selected) { label.textContent = ""; const p = document.createElement("p"); p.className = "empty";
+    p.textContent = "No free times in the coming weeks."; slots.append(p); return; }
+  label.textContent = utcDay(selected).toLocaleDateString("en-US",
+    {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
+  for (const text of days[selected]) {
+    const el = document.createElement("div"); el.className = "slot"; el.textContent = text; slots.append(el);
+  }
+}
+select.onchange = () => {
+  zone = select.value;
+  const url = new URL(location.href);
+  if (zone === HOME) url.searchParams.delete("tz"); else url.searchParams.set("tz", zone);
+  history.replaceState(null, "", url);
+  regroup(); draw();
+};
+document.getElementById("prev").onclick = () => { view.setUTCMonth(view.getUTCMonth() - 1); draw(); };
+document.getElementById("next").onclick = () => { view.setUTCMonth(view.getUTCMonth() + 1); draw(); };
+regroup(); draw();
+</script>
+</section>
+</main>
+</body>
+</html>
